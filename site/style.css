@@ -57,7 +57,8 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 .leaflet-popup-content b { font-weight: 600; }
 .etiquette-region { background: transparent; border: 0; box-shadow: none; font: 600 12px var(--corps); color: #2a2017; text-shadow: 0 0 3px #fff, 0 0 3px #fff; }
 @media (max-width: 760px) {
-  .appli { grid-template-columns: 1fr; grid-template-rows: 55vh auto; height: auto; }
+  .appli { grid-template-columns: minmax(0, 1fr); grid-template-rows: 55vh auto; height: auto; }
+  .panneau { overflow: visible; }
   .carte { grid-row: 1; height: 55vh; }
   .panneau { grid-row: 2; border-right: 0; padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
 }
