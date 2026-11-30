@@ -1,0 +1,67 @@
+/* Mise en page : panneau latéral (fil d'Ariane, réglages, résultats) à gauche, carte plein écran à droite ; sur téléphone, carte en haut et panneau dessous. */
+:root {
+  --fond: #f6f1e8; --surface: #fffdf8; --texte: #2a2017; --doux: #75685a; --ligne: #e4d9c7;
+  --accent: #b5651d; --accent-texte: #fffdf8;
+  --rouge: #d62828; --orange: #f08c00; --bleu: #2b6cb0;
+  --titre: "Fraunces", Georgia, serif; --corps: "Inter", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --fond: #17130f; --surface: #211b15; --texte: #f1e8da; --doux: #b3a592; --ligne: #3a3027;
+  --accent: #e39b52; --accent-texte: #1a120a; color-scheme: dark } }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--fond); color: var(--texte); font: 15px/1.5 var(--corps); }
+.appli { display: grid; grid-template-columns: 380px 1fr; height: 100%; }
+.panneau { background: var(--surface); border-right: 1px solid var(--ligne); overflow-y: auto; padding: 20px 20px 16px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.carte { height: 100%; min-height: 300px; background: #dcd3c4; }
+h1 { font: 700 1.55rem/1.15 var(--titre); margin: 0; text-wrap: balance; }
+h2 { font: 600 1.2rem/1.2 var(--titre); margin: 0; }
+.sous-titre { margin: 4px 0 0; color: var(--doux); }
+.fil { display: flex; flex-wrap: wrap; gap: 4px; font-size: .9rem; color: var(--doux); }
+.fil button { background: none; border: 0; padding: 0; color: var(--accent); font: inherit; cursor: pointer; text-decoration: underline; }
+.fil span.sep { color: var(--doux); }
+.reglages { display: flex; flex-direction: column; gap: 10px; background: var(--fond); border-radius: 12px; padding: 12px; }
+.bascule { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--surface); border: 1px solid var(--ligne); border-radius: 10px; padding: 3px; }
+.bascule button { border: 0; border-radius: 8px; padding: 7px; font: 600 .92rem var(--corps); background: none; color: var(--doux); cursor: pointer; }
+.bascule button.actif { background: var(--accent); color: var(--accent-texte); }
+.aide { margin: 0; color: var(--doux); font-size: .84rem; }
+.seuil { display: flex; flex-direction: column; gap: 4px; font-size: .88rem; }
+.seuil input { accent-color: var(--accent); }
+.degrade { height: 10px; border-radius: 999px; background: linear-gradient(90deg, var(--bleu), var(--orange) 50%, var(--rouge)); }
+.legende-textes { display: flex; justify-content: space-between; font-size: .8rem; color: var(--doux); margin-top: 2px; }
+.pastille { display: inline-block; width: 10px; height: 10px; border-radius: 3px; vertical-align: -1px; margin-right: 4px; }
+.bleu-pale { background: var(--bleu); opacity: .35; }
+.recherche { position: relative; display: flex; flex-direction: column; gap: 4px; font-size: .88rem; font-weight: 600; }
+input[type=search] { font: 400 .95rem var(--corps); padding: 8px 10px; border-radius: 8px; border: 1px solid var(--ligne); background: var(--surface); color: var(--texte); }
+.suggestions { position: absolute; top: 100%; left: 0; right: 0; z-index: 1000; list-style: none; margin: 4px 0 0; padding: 4px; background: var(--surface); border: 1px solid var(--ligne); border-radius: 8px; box-shadow: 0 8px 24px rgb(0 0 0 / .15); }
+.suggestions li button { width: 100%; text-align: left; background: none; border: 0; padding: 6px 8px; border-radius: 6px; font: 400 .92rem var(--corps); color: var(--texte); cursor: pointer; }
+.suggestions li button:hover, .suggestions li button:focus-visible { background: var(--fond); }
+.contenu { display: flex; flex-direction: column; gap: 12px; }
+.chiffres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.chiffres div { background: var(--fond); border-radius: 10px; padding: 8px 10px; }
+.chiffres b { display: block; font: 700 1.2rem var(--titre); font-variant-numeric: tabular-nums; }
+.chiffres span { font-size: .78rem; color: var(--doux); }
+.liste { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.liste button { width: 100%; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; text-align: left; background: var(--surface); border: 1px solid var(--ligne); border-radius: 10px; padding: 8px 10px; cursor: pointer; font: inherit; color: var(--texte); }
+.liste button:hover, .liste button:focus-visible { border-color: var(--accent); }
+.liste .rang { font: 700 1rem var(--titre); color: var(--doux); width: 1.4em; }
+.liste .nom { font-weight: 600; overflow-wrap: anywhere; }
+.liste .det { display: block; font-size: .8rem; color: var(--doux); font-weight: 400; }
+.liste .score { font-variant-numeric: tabular-nums; font-weight: 700; padding: 2px 8px; border-radius: 999px; color: #fff; white-space: nowrap; font-size: .85rem; }
+.vide { color: var(--doux); background: var(--fond); border-radius: 10px; padding: 12px; margin: 0; }
+.chargement { color: var(--doux); }
+.sources { margin-top: auto; font-size: .76rem; color: var(--doux); border-top: 1px solid var(--ligne); padding-top: 10px; }
+.btn { font: 600 .9rem var(--corps); background: var(--accent); color: var(--accent-texte); border: 0; border-radius: 8px; padding: 8px 12px; cursor: pointer; }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.leaflet-popup-content { font: 14px/1.45 var(--corps); margin: 10px 12px; }
+.leaflet-popup-content b { font-weight: 600; }
+.etiquette-region { background: transparent; border: 0; box-shadow: none; font: 600 12px var(--corps); color: #2a2017; text-shadow: 0 0 3px #fff, 0 0 3px #fff; }
+@media (max-width: 760px) {
+  .appli { grid-template-columns: 1fr; grid-template-rows: 55vh auto; height: auto; }
+  .carte { grid-row: 1; height: 55vh; }
+  .panneau { grid-row: 2; border-right: 0; padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+.fond-gris { filter: grayscale(1) brightness(1.06) contrast(.88); }
+@media (prefers-color-scheme: dark) { .fond-gris { filter: grayscale(1) invert(1) brightness(.85) contrast(.85); } }
+.seuil .texte-seuil { display: block; }

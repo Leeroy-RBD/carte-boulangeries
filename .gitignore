@@ -1,0 +1,4 @@
+.venv/
+donnees-brutes/
+.DS_Store
+__pycache__/

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Où ouvrir ma boulangerie</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="appli">
+  <aside class="panneau" id="panneau">
+    <header class="entete">
+      <h1>Où ouvrir ma boulangerie</h1>
+      <p class="sous-titre">Des clients à moins de 5 minutes, un concurrent à plus de 10 minutes.</p>
+    </header>
+
+    <nav class="fil" id="fil" aria-label="Position"></nav>
+
+    <div class="reglages">
+      <div class="bascule" role="group" aria-label="Déplacement des clients">
+        <button type="button" data-mode="pied" class="actif">🚶 À pied</button>
+        <button type="button" data-mode="voiture">🚗 En voiture</button>
+      </div>
+      <p class="aide" id="aide-mode"></p>
+      <label class="seuil" for="seuil"><span class="texte-seuil">Zone rouge à partir de <b id="valeur-seuil">2 000</b> clients potentiels</span>
+        <input type="range" id="seuil" min="500" max="6000" step="250" value="2000">
+      </label>
+      <div class="legende">
+        <div class="degrade" aria-hidden="true"></div>
+        <div class="legende-textes"><span>Faible</span><span>Pas mal</span><span>Intéressant</span></div>
+        <p class="aide"><span class="pastille bleu-pale"></span> Bleu pâle : concurrent à moins de 10 min</p>
+      </div>
+    </div>
+
+    <label class="recherche" for="recherche">Aller à une ville
+      <input id="recherche" type="search" placeholder="Ex. : Rennes, Annecy, Lens…" autocomplete="off">
+      <ul id="suggestions" class="suggestions" hidden></ul>
+    </label>
+
+    <section id="contenu" class="contenu" aria-live="polite"></section>
+
+    <footer class="sources" id="sources"></footer>
+  </aside>
+  <main class="carte" id="carte" aria-label="Carte"></main>
+</div>
+</body>
+</html>
