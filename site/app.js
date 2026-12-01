@@ -232,7 +232,7 @@ async function allerVille(c) {
     h("p", { class: "aide" }, "Chaque carré fait 200 m de côté. Points noirs : boulangeries existantes. Clique sur un carré pour voir le détail."),
     h("h2", {}, "Meilleurs emplacements"),
     top.length
-      ? h("ol", { class: "liste" }, top.map((p, n) => h("li", {}, h("button", { type: "button", onclick: () => { carte.flyTo([p.lat, p.lon], 17, { duration: 0.8 }); L.popup().setLatLng([p.lat, p.lon]).setContent(bulle(p.i, k)).openOn(carte); } },
+      ? h("ol", { class: "liste" }, top.map((p, n) => h("li", {}, h("button", { type: "button", onclick: () => { carte.closePopup(); carte.once("moveend", () => L.popup().setLatLng([p.lat, p.lon]).setContent(bulle(p.i, k)).openOn(carte)); carte.flyTo([p.lat, p.lon], 15, { duration: 0.8 }); } },
           h("span", { class: "rang" }, n + 1),
           h("span", { class: "nom" }, niveauTexte(p.cl, true), h("span", { class: "det" }, `Concurrent le plus proche à ${fmt(k.dist[p.i])} m`)),
           h("span", { class: "score", style: `background:${couleur(p.cl)}` }, `${fmt(p.cl)} clients`)))))
